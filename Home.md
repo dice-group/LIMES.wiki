@@ -108,8 +108,9 @@ One of the core improvements of the newest LIMES kernels is the provision of a h
     </METRIC>
 
 In this example, we use the `trigrams` metric to compare the `dc:title` of the instances retrieved from the source data source, with which the variable `y` is associated, with the `linkedct:` variable `x` is associated. While such simple metrics can be used in many cases, complex metrics are necessary in complex linking cases. LIMES includes a formal grammar for specifying complex configurations of arbitrary complexity. For this purpose, two categories of binary operations are supported: Metric operations and boolean operations.
-###Metric operations
-Metric operations allow to combine metric values. They include the operators `MIN`, `MAX, `ADD` and `MULT`, e.g. as follows:
+
+####Metric operations
+Metric operations allow to combine metric values. They include the operators `MIN`, `MAX`, `ADD` and `MULT`, e.g. as follows:
 
     MAX(trigrams(x.rdfs:label,y.dc:title),euclidean(x.lat|long, y.latitude|longitude)).
 
@@ -119,7 +120,7 @@ This specification computes the maximum of
 
 Note that euclidean supports arbitrarily many dimensions. In addition, note that `ADD` allows to define weighted sums as follows:`ADD(0.3*trigrams(x.rdfs:label,y.dc:title), 0.7*euclidean(x.lat|x.long,y.latitude|y.longitude))`.
 
-###Boolean operations
+####Boolean operations
 Boolean operations allow to combine and filter the results of metric operations and include `AND`, `OR`, `DIFF`, e.g. as `AND(trigrams(x.rdfs:label,y.dc:title)|0.9, euclidean(x.lat|x.long, y.latitude|y.longitude)|0.7)`.
 
 This specification returns all links such that 
