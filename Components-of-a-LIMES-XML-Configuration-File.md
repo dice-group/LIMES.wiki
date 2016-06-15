@@ -189,6 +189,13 @@ The user can choose between TAB and N3 as output format by setting
 
     <OUTPUT>N3</OUTPUT>
 
+## Execution (optional)
+Three LIMES execution parameters could be set here:
+* `REWRITER`
+* `PLANNER`
+* `ENGINE`
+
+if not set, the default value for each parameter will used be will
 
 ## Example of a Configuration File
 The following shows the whole configuration file for LIMES explicated in the sections above.
