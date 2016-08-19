@@ -35,7 +35,9 @@ LIMES computes links between items contained in two Linked Data sources dubbed s
 Six properties need to be set. 
 
 * Each data source must be given an ID via the tag `ID`.
-* The SPARQL endpoint of the data source needs to be explicated via the `ENDPOINT` tag. In case local files (CSV, N3, TURTLE, etc.) are to be linked, `ENDPOINT` should be set to the absolute path of the file containing the data to link.
+* The endpoint of the data source needs to be explicated via the `ENDPOINT` tag. 
+    + In the data to be queried from a SPARQL end point, the `ENDPOINT` tag is set to the SPARQL endpoint URI.
+    + In case the data is stored in a local files (CSV, N3, TURTLE, etc.), `ENDPOINT` tag is to be set to the absolute path of the file containing the data to link.
 * The variable associated with this endpoint must be specified. This is done by setting the `VAR` tag. This variable is used later when specifying the metric used to compare the entities retrieved from the source and target endpoints.
 * The fourth property is set via the `PAGESIZE` tag. This property must be set to the maximal number of triples returned by the SPARQL endpoint to address. For example, the [DBpedia endpoint](http://dbpedia.org/sparql) returns a maximum of 1000 triples for each query. LIMES' SPARQL module can still retrieve all relevant instances for the mapping if given this value. If the SPARQL endpoint does not limit the number of triple it returns or if the input is a file, the value of `PAGESIZE` should be set to -1. 
 * The restrictions of the data to retrieved can be set via the `RESTRICTION` tag. This tag allows to limit the entries that are retrieved the LIMES' query module. In this particular example, we only instances of MESH concepts. 
@@ -50,6 +52,7 @@ The pre-processing functions include:
 * `cleaniri` for removing all the prefixes from IRIs,
 * `celsius` for converting Fahrenheit to Celsius,
 * `fahrenheit` for converting Celsius to Fahrenheit.
+**TODO** Sherif check for completness
 
 Sometimes, generating the right link specification might either require merging property values (for example, the `dc:title` and `foaf:name` of MESH concepts) or splitting property values (for example, comparing the label and `foaf:homepage` of source instances and the `foaf:homepage` of target instances as well as `foaf:homepage AS cleaniri` of the target instances with the `rdfs:label` of target instances. To enable this goal, LIMES provides the `RENAME` operator which simply store either the values of a property or the results of a preprocessing into a different property field. For example, `foaf:homepage AS cleaniri RENAME label` would stored the homepage of a object without all the prefixes in the name property. The user could then access this value during the specification of the similarity measure for comparing sources and target instances. Note that the same property value can be used several times. Thus, the following specification fragment is valid and leads to the the `dc:title` and `foaf:name` of individuals)  of MESH concepts being first cast down to the lowercase and then merged to a single property.
 
@@ -126,6 +129,8 @@ Boolean operations allow to combine and filter the results of metric operations 
 This specification returns all links such that 
 1. the trigram similarity of `x`'s `rdfs:label` and `y`'s `dc:title` is greater or equal to 0.9 and 
 2. the 2-dimension euclidean distance of `x`'s `lat` and `long` mit y's `latitude` and `longitude` is greater or equal to `0.7`.
+
+**TODO** Kleanthi completeness 
 
 The current version of LIMES supports the string following metrics:
 
