@@ -130,7 +130,6 @@ This specification returns all links such that
 1. the trigram similarity of `x`'s `rdfs:label` and `y`'s `dc:title` is greater or equal to 0.9 and 
 2. the 2-dimension euclidean distance of `x`'s `lat` and `long` mit y's `latitude` and `longitude` is greater or equal to `0.7`.
 
-**TODO** Kleanthi completeness 
 
 The current version of LIMES supports the string following metrics:
 
